@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: busybox-luka
+spec:
+  containers:
+  - name: busybox
+    image: busybox
+    command:
+    - /bin/sh
+    - -c
+    - |
+      while true; do
+        for i in $(seq 1 100); do
+          wget -q -O- http://nginx-service-luka > /dev/null &
+        done
+        wait
+      done
